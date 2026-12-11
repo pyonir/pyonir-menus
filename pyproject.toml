@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyonir-menus"
+version = "0.1.0"
+description = "Navigation and menu plugin for Pyonir"
+requires-python = ">=3.11"
+dependencies = [
+    "pyonir",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools]
+packages = ["pyonir_menus"]
+package-dir = { "pyonir_menus" = "." }
