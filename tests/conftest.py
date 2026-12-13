@@ -7,14 +7,15 @@ def pytest_configure(config):
 def menu_template():
     return """\
     {%- if navigation %}
+    {% set testnav = navigation %}
     <nav id="navigation" class="menu inline">
         <ul class="menu center">
-            {%- for page in navigation.main -%}
+            {%- for page in testnav.main -%}
                 <li class="{{'active' if active_page == page.url else ''}}">
                     <a href="{{page.url}}">{{page.title}}{{page.menu_icon}}</a>
-                    {%- if navigation[page.slug] %}
+                    {%- if testnav[page.slug] %}
                     <ul class="sub-menu">
-                    {%- for subpage in navigation[page.slug] -%}
+                    {%- for subpage in testnav[page.slug] -%}
                         <li><a href="{{subpage.url}}">{{subpage.name}}</a></li>
                     {%- endfor -%}
                     </ul>
