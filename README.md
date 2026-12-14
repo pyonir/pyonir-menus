@@ -1,10 +1,10 @@
-# Pyonir Navigation Plugin
+# Pyonir PyonirMenu Plugin
 
 A navigation management plugin for [Pyonir](https://github.com/pyonir/pyonir) that automatically discovers page configurations, organizes them into navigation groups, and exposes the resulting navigation structure to the application's template environment.
 
 ## Overview
 
-The Pyonir Navigation Plugin builds and maintains a structured navigation collection from an application's pages directory.
+The Pyonir PyonirMenu Plugin builds and maintains a structured navigation collection from an application's pages directory.
 
 It uses `PyonirCollection` to discover page configurations, maps them to the `Menu` dataclass, sorts them by rank, and groups them by their `group` property.
 
@@ -28,7 +28,7 @@ Place the plugin in your Pyonir project's plugin directory or wherever your appl
 Import the plugin:
 
 ```python
-from .plugins.navigation import Navigation
+from plugins.pyonir_menus import PyonirMenu
 ```
 
 Register it with your Pyonir application using your application's plugin registration mechanism.
@@ -58,20 +58,20 @@ class Menu:
 
 ### Menu properties
 
-| Property | Type | Default | Description |
-|---|---|---|---|
-| `url` | `str` | Required | Destination URL for the navigation entry. |
-| `name` | `str` | `''` | Navigation entry name. Defaults to the title when omitted. |
-| `slug` | `str` | `''` | URL-friendly identifier. |
-| `title` | `str` | `''` | Display title for the navigation entry. |
-| `group` | `str` | `''` | Navigation group used for collection grouping. |
-| `parent` | `str` | `''` | Parent menu identifier for hierarchical navigation. |
-| `icon` | `str` | `''` | Icon identifier or CSS icon class. |
-| `img` | `str` | `''` | Optional image associated with the menu item. |
-| `rank` | `int` | `0` | Sorting priority within the collection. |
-| `subtitle` | `str` | `''` | Secondary navigation text. |
-| `dom_class` | `str` | `''` | CSS class associated with the menu entry. |
-| `status` | `str` | `''` | Optional menu status or visibility metadata. |
+| Property | Type | Default | Description                                                |
+|---|---|---|------------------------------------------------------------|
+| `url` | `str` | Required | Destination URL for the navigation entry.                  |
+| `name` | `str` | `''` | PyonirMenu entry name. Defaults to the title when omitted. |
+| `slug` | `str` | `''` | URL-friendly identifier.                                   |
+| `title` | `str` | `''` | Display title for the navigation entry.                    |
+| `group` | `str` | `''` | PyonirMenu group used for collection grouping.             |
+| `parent` | `str` | `''` | Parent menu identifier for hierarchical navigation.        |
+| `icon` | `str` | `''` | Icon identifier or CSS icon class.                         |
+| `img` | `str` | `''` | Optional image associated with the menu item.              |
+| `rank` | `int` | `0` | Sorting priority within the collection.                    |
+| `subtitle` | `str` | `''` | Secondary navigation text.                                 |
+| `dom_class` | `str` | `''` | CSS class associated with the menu entry.                  |
+| `status` | `str` | `''` | Optional menu status or visibility metadata.               |
 
 ### Default name behavior
 
@@ -240,9 +240,9 @@ Examples:
 {{ menu.status }}
 ```
 
-## Refreshing Navigation
+## Refreshing PyonirMenu
 
-Navigation can be refreshed without restarting the application.
+PyonirMenu can be refreshed without restarting the application.
 
 Append `rnav` to a request URL:
 
@@ -264,8 +264,8 @@ This is particularly useful during development when page configurations change f
 
 The plugin has three primary responsibilities:
 
-| Component | Responsibility |
-|---|---|
-| `Menu` | Defines the navigation entry data model. |
-| `Navigation` | Manages navigation discovery and collection lifecycle. |
+| Component          | Responsibility |
+|--------------------|---|
+| `Menu`             | Defines the navigation entry data model. |
+| `PyonirMenu`       | Manages navigation discovery and collection lifecycle. |
 | `PyonirCollection` | Discovers, sorts, and groups page configurations. |
