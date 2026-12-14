@@ -166,10 +166,10 @@ This makes navigation accessible throughout the application's templates without 
 
 ### 5. Request-time refresh
 
-The plugin also implements the `on_request()` lifecycle hook.
+The plugin also implements the `before_response()` lifecycle hook.
 
 ```python
-async def on_request(self, request, app):
+async def before_response(self, request, app):
     refresh_nav = bool(
         getattr(request.query_params, 'rnav', None)
     )

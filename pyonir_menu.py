@@ -42,7 +42,7 @@ class PyonirMenus(PyonirPlugin):
     async def before_response(self, request: PyonirASGIRequest):
         """Executes task on web request"""
         app = request.ctx_app
-        refresh_nav = request.params.get('rnav')
+        refresh_nav = request.params.get('rnav') is not None
         curr_nav = app.template_environment.globals.get('navigation')
         if curr_nav and not refresh_nav: return None
         self.build_menu(app)
