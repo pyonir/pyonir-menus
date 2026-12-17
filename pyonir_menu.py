@@ -38,20 +38,18 @@ class PyonirMenus(PyonirPlugin):
         self.build_menu()
         self.build_plugin_menus()
 
-
     async def before_response(self, request: PyonirASGIRequest):
         """Executes task on web request"""
-        app = request.ctx_app
+        app: Pyonir = request.ctx_app
         refresh_nav = request.params.get('rnav') is not None
         curr_nav = app.template_environment.globals.get('navigation')
         if curr_nav and not refresh_nav: return None
-        self.build_menu(app)
+        await self.startup()
 
     def add_menus_to_environment(self):
         nav = self.pyonir_app.template_environment.globals.get('navigation') or dict()
         nav.update(self.menus)
         self.pyonir_app.apply_globals({'navigation': nav})
-        # self.pyonir_app.template_environment.globals['navigation'] = nav
 
     def build_plugin_menus(self):
         plgns = self.pyonir_app.plugin_manager.activated_plugins
